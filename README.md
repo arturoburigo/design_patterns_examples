@@ -1,6 +1,6 @@
 # Design Patterns Practice
 
-**Author:** Anna Clara Teixeira de Medeiros
+**Author:** Arturo Burigo
 
 **Course:** Software Engineer
 

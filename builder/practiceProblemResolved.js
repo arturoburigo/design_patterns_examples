@@ -4,9 +4,9 @@ class Car {
         this.brand = null;
         this.model = null;
         this.year = null;
-        this.engine = null;
-        this.color = null;
-        this.gps = null;
+        this.isUsed = null;
+        this.kilometers = null;
+        this.fuelType = null;
         this.description = "Carro configurado"; // padrão genérico
     }
 
@@ -16,9 +16,9 @@ class Car {
     Marca: ${this.brand}
     Modelo: ${this.model}
     Ano: ${this.year}
-    Motor: ${this.engine}
-    Cor: ${this.color}
-    GPS: ${this.gps !== null ? "GPS integrado" : "Não possui GPS"}
+    Usado: ${this.isUsed ? "Sim" : "Não"}
+    Quilometragem: ${this.kilometers} km
+    Tipo de Gasolina: ${this.fuelType}
     `);
     }
 }
@@ -44,18 +44,18 @@ class CarBuilder {
         return this;
     }
 
-    setEngine(engine) {
-        this.car.engine = engine;
+    setIsUsed(isUsed) {
+        this.car.isUsed = isUsed;
         return this;
     }
 
-    setColor(color) {
-        this.car.color = color;
+    setKilometers(kilometers) {
+        this.car.kilometers = kilometers;
         return this;
     }
 
-    addGPS() {
-        this.car.gps = true;
+    setFuelType(fuelType) {
+        this.car.fuelType = fuelType;
         return this;
     }
 
@@ -76,8 +76,9 @@ class CarDirector {
             .setBrand("Chevrolet")
             .setModel("Celta")
             .setYear(2005)
-            .setEngine("1.0")
-            .setColor("Prata")
+            .setIsUsed(true)
+            .setKilometers(150000)
+            .setFuelType("Gasolina Comum")
             .setDescription("Carro Econômico")
             .build();
     }
@@ -87,9 +88,9 @@ class CarDirector {
             .setBrand("Kia")
             .setModel("Sportage")
             .setYear(2024)
-            .setEngine("2.0 Flex")
-            .setColor("Branco")
-            .addGPS()
+            .setIsUsed(false)
+            .setKilometers(0)
+            .setFuelType("Flex (Gasolina/Álcool)")
             .setDescription("SUV Familiar")
             .build();
     }
@@ -99,9 +100,9 @@ class CarDirector {
             .setBrand("BMW")
             .setModel("X6")
             .setYear(2025)
-            .setEngine("3.0 Turbo")
-            .setColor("Preto")
-            .addGPS()
+            .setIsUsed(false)
+            .setKilometers(0)
+            .setFuelType("Gasolina Premium")
             .setDescription("Carro de Luxo")
             .build();
     }
@@ -111,9 +112,9 @@ class CarDirector {
             .setBrand("BYD")
             .setModel("Han EV")
             .setYear(2025)
-            .setEngine("Elétrico 517cv")
-            .setColor("Azul")
-            .addGPS()
+            .setIsUsed(false)
+            .setKilometers(0)
+            .setFuelType("Elétrico")
             .setDescription("Carro Elétrico")
             .build();
     }
@@ -123,9 +124,9 @@ class CarDirector {
             .setBrand("McLaren")
             .setModel("720S")
             .setYear(2025)
-            .setEngine("4.0 V8 Biturbo")
-            .setColor("Laranja")
-            .addGPS()
+            .setIsUsed(false)
+            .setKilometers(0)
+            .setFuelType("Gasolina Premium")
             .setDescription("Carro Esportivo")
             .build();
     }
@@ -138,7 +139,7 @@ const luxury = CarDirector.buildLuxuryCar();
 const electric = CarDirector.buildElectricCar();
 const sports = CarDirector.buildSportsCar();
 
-const custom = new CarBuilder().setBrand("Ford").setModel("Mustang").setYear(2025).setEngine("5.0 V8").setColor("Vermelho").addGPS().setDescription("Carro Personalizado").build();
+const custom = new CarBuilder().setBrand("Ford").setModel("Mustang").setYear(2025).setIsUsed(false).setKilometers(0).setFuelType("Gasolina Premium").setDescription("Carro Personalizado").build();
 
 economy.showDetails();
 suv.showDetails();
